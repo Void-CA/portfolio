@@ -51,7 +51,7 @@ detail:
   build:
     - "Rust"
     - "Procesamiento en tiempo real"
-    - "Integración con ROS2 y hardware"
+    - "Adaptadores de transporte: serial, TCP, ESP32 y MQTT"
   fit:
     - "Los equipos son parte central de la operación."
     - "Necesitás ver el proceso sin estar presente."

@@ -2,14 +2,14 @@
 title: Ecosistema de gestión operativa para transporte
 brand: Alliance
 subtitle: Facturación, viajes y liquidaciones en aplicaciones autónomas
-description: Conjunto de aplicaciones que digitalizan la operación administrativa de una empresa de transporte. Facturación, registro de viajes y liquidaciones viven en módulos independientes que se integran por API en lugar de compartir tablas.
+description: "Conjunto de aplicaciones que digitalizan la operación administrativa de una empresa de transporte: facturación, registro de viajes y liquidaciones, con una capa compartida de impresión. Cada módulo es dueño de su backend y su base, y se despliega por separado."
 summary: Operación administrativa de transporte, conectada y unificada.
 status: ongoing
 featured: false
 order: 4
 kind: client
 clientNote: sector transporte
-role: Diseño y desarrollo del ecosistema completo (facturación, viajes y la capa compartida de impresión).
+role: "Diseño y desarrollo del ecosistema completo: facturación, viajes, liquidaciones y la capa compartida de impresión."
 
 problem: >
   La operación administrativa requería herramientas propias del transporte para
@@ -22,9 +22,9 @@ challenge: >
   no podía apoyarse en acceso directo entre bases de datos.
 
 solution: >
-  Alliance es un ecosistema de aplicaciones autónomas: Facturación, Viajes y una
-  capa de impresión compartida. Cada módulo es dueño de su backend y su base, y
-  se integra por API o eventos.
+  Alliance es un ecosistema de aplicaciones autónomas: Facturación, Viajes y
+  una capa de impresión compartida. Cada módulo es dueño de su backend y su
+  base, se despliega por separado y se integra por API o eventos.
 
 decisions:
   - "Aplicaciones autónomas en lugar de un monolito: cada módulo es dueño de su código, su backend y su base de datos"
@@ -33,6 +33,8 @@ decisions:
   - "Frontend en Next.js para una experiencia operativa consistente entre aplicaciones"
   - "Capa de impresión compartida y desacoplada del dominio, para documentos físicos y exportaciones"
   - "Despliegue reproducible con Docker Compose en desarrollo y producción"
+  - "Liquidaciones con tasa única, catálogo de deducciones y validaciones de integridad"
+  - "Registro operativo en cadena, duplicación de viajes y filtros para reducir pasos repetitivos"
 
 improvements:
   - label: "Cobertura"
@@ -46,9 +48,17 @@ improvements:
     beforeLabel: "Contexto"
     before: "Emisión de documentos físicos y exportaciones"
     after: "Capa de impresión compartida, con PDF y Excel"
+  - label: "Operación"
+    beforeLabel: "Contexto"
+    before: "El registro de viajes es repetitivo y secuencial"
+    after: "Registro en cadena, duplicación y filtros operativos"
+  - label: "Liquidaciones"
+    beforeLabel: "Contexto"
+    before: "Los cálculos deben poder auditarse y corregirse"
+    after: "Tasa única, deducciones y validaciones de integridad"
 
 result: >
-  La operación quedó cubierta por Facturación y Viajes operando por separado, y
+  La operación está cubierta por Facturación y Viajes, que operan por separado;
   hoy se puede sumar un módulo nuevo sin reescribir los existentes.
 
 tech:
@@ -74,8 +84,8 @@ Cada producto asume la propiedad completa de su dominio:
 
 - **Alliance Facturación**: clientes, comprobantes, servicios y plantillas de
   impresión, con autenticación y registro de auditoría.
-- **Alliance Viajes**: choferes, vehículos, contenedores, viajes, gastos y
-  liquidaciones.
+- **Alliance Viajes**: choferes, vehículos, contenedores, viajes, gastos,
+  catálogo de deducciones y liquidaciones con validaciones de integridad.
 - **Impresión compartida**: un servicio dedicado que resuelve la generación de
   documentos físicos y exportaciones, aislado del dominio de cada aplicación.
 
@@ -95,3 +105,21 @@ velocidad de la otra.
 El ecosistema invierte esa relación. Cada aplicación se despliega por separado
 sobre una infraestructura común, y la integración —cuando se necesita— es un
 contrato explícito entre sistemas, no un efecto colateral de compartir tablas.
+
+## Operación y liquidaciones
+
+Alliance Viajes cubre el ciclo operativo del transporte: registro de viajes
+—incluido el registro en cadena y la duplicación—, gastos, catálogo de
+deducciones y liquidaciones. Las liquidaciones usan una tasa única,
+validaciones de integridad y anulación, de modo que cada resultado pueda
+auditarse y corregirse sin perder trazabilidad.
+
+La capa de impresión compartida genera documentos físicos y exportaciones
+PDF/Excel para ambas aplicaciones, sin mezclar esa responsabilidad con el
+dominio de facturación o de viajes.
+
+## Despliegue
+
+El ecosistema se organiza como un monorepo pnpm con aplicaciones
+independientes. Docker Compose cubre desarrollo y producción, y el release es
+reproducible (v0.2.0) con health checks y versión expuesta.

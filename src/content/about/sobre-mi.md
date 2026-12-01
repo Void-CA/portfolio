@@ -51,23 +51,23 @@ formation:
     period: "2022–2027"
   - title: Data Science Professional Certificate
     place: HarvardX
-    period: "2024"
+    period: "2024–2025"
 
 tools:
   - label: Lenguajes
-    items: [Rust, TypeScript, Python, SQL, R]
+    items: [Rust, TypeScript, Python, SQL, R, C/C++]
 
   - label: Backend
-    items: [Django, Node.js, APIs, WebSockets]
+    items: [Django, Node.js, Fastify, Prisma, APIs, WebSockets]
 
   - label: Frontend
-    items: [React, Next.js, Astro, Tauri]
+    items: [React, Next.js, Astro, Tauri, Three.js]
 
   - label: Datos
     items: [PostgreSQL, SQLite, DuckDB, InfluxDB]
 
   - label: Infraestructura
-    items: [Docker, Linux, Nginx, Cloudflare]
+    items: [Docker, Linux, Nginx, Cloudflare, CI/CD]
 
   - label: Ingeniería de datos
     items: [ETL/ELT, procesamiento de datos, análisis de datos]

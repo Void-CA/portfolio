@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sello AC — paquete de marca</title>
+<style>
+  :root {
+    --ink: #10201f;
+    --teal: #0f766e;
+    --muted: #5f7372;
+    --border: #dce6e5;
+    --surface: #f5f8f8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 56px 60px 64px;
+    background: #fff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1480px; margin: 0 auto; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 42px; line-height: 1.1; letter-spacing: -.025em; margin: 0 0 10px; font-weight: 650; }
+  .lede { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 0 4px; }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; margin-top: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+  .item { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; }
+  .stage { height: 290px; display: grid; place-items: center; }
+  .stage img { width: 236px; height: 236px; display: block; }
+  .stage--light { background: #fff; }
+  .stage--surface { background: var(--surface); }
+  .stage--dark { background: var(--ink); }
+  .stage--teal { background: var(--teal); }
+  .copy { padding: 16px 18px 18px; border-top: 1px solid var(--border); }
+  h2 { font-size: 17px; margin: 0 0 4px; letter-spacing: -.01em; font-weight: 650; }
+  .file { font-family: var(--mono); font-size: 10px; color: var(--teal); letter-spacing: .02em; margin-bottom: 8px; }
+  .copy p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+
+  .cards-title { margin-top: 42px; border-top: 1px solid var(--border); padding-top: 28px; display: flex; align-items: baseline; justify-content: space-between; }
+  .cards-title h2 { font-size: 20px; margin: 0; }
+  .cards-title span { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; }
+  .card {
+    aspect-ratio: 85 / 55;
+    border-radius: 10px;
+    padding: 30px 32px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card--light { background: #fff; border: 1px solid var(--border); color: var(--ink); }
+  .card--dark { background: var(--ink); color: #fff; }
+  .card__top { display: flex; align-items: center; gap: 14px; }
+  .card__top img { width: 56px; height: 56px; display: block; }
+  .card__name { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+  .card--dark .card__name { color: #fff; }
+  .card__role { font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .card--dark .card__role { color: rgba(255,255,255,.62); }
+  .card__bottom { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--mono); font-size: 9px; letter-spacing: .04em; color: var(--muted); }
+  .card--dark .card__bottom { color: rgba(255,255,255,.62); }
+  .card__rule { width: 42px; height: 3px; background: var(--teal); border-radius: 2px; }
+  .card--dark .card__rule { background: #14b8a6; }
+
+  footer { margin-top: 38px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Paquete de marca</div>
+  <h1>Sello AC — Ari Castillo</h1>
+  <p class="lede">Monograma A + C con nodo teal. Cuatro versiones para tarjeta, papelería y uso digital.</p>
+  <div class="meta">PNG 2048 × 2048 · SVG vectorial · fondo transparente</div>
+
+  <div class="grid">
+    <article class="item">
+      <div class="stage stage--light"><img src="svg/sello-negro.svg" alt="Sello negro"></div>
+      <div class="copy">
+        <h2>Sello negro</h2>
+        <div class="file">sello-negro.svg / .png</div>
+        <p>Tile tinta, línea blanca y nodo teal. Para fondos claros. La versión más directa para la tarjeta.</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="stage stage--light"><img src="svg/sello-teal.svg" alt="Sello teal"></div>
+      <div class="copy">
+        <h2>Sello teal</h2>
+        <div class="file">sello-teal.svg / .png</div>
+        <p>Tile teal, línea blanca y nodo tinta. Para fondos blancos, crema o negros.</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="stage stage--surface"><img src="svg/sello-linea-tinta.svg" alt="Sello línea tinta"></div>
+      <div class="copy">
+        <h2>Línea tinta</h2>
+        <div class="file">sello-linea-tinta.svg / .png</div>
+        <p>Sin tile, línea tinta y nodo teal. Para papel blanco o superficies claras.</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="stage stage--dark"><img src="svg/sello-linea-blanca.svg" alt="Sello línea blanca"></div>
+      <div class="copy">
+        <h2>Línea blanca</h2>
+        <div class="file">sello-linea-blanca.svg / .png</div>
+        <p>Sin tile, línea blanca y nodo teal. Para fondos negros o superficies oscuras.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="cards-title">
+    <h2>Ejemplo de tarjeta</h2>
+    <span>85 × 55 mm · referencia</span>
+  </div>
+  <div class="cards">
+    <div class="card card--light">
+      <div class="card__top">
+        <img src="svg/sello-linea-tinta.svg" alt="">
+        <div>
+          <div class="card__name">Ari Castillo</div>
+          <div class="card__role">Software a medida · Automatización · Datos</div>
+        </div>
+      </div>
+      <div class="card__bottom">
+        <div>
+          <div>contacto@acastillo.net</div>
+          <div>acastillo.net</div>
+        </div>
+        <div class="card__rule"></div>
+      </div>
+    </div>
+    <div class="card card--dark">
+      <div class="card__top">
+        <img src="svg/sello-linea-blanca.svg" alt="">
+        <div>
+          <div class="card__name">Ari Castillo</div>
+          <div class="card__role">Software a medida · Automatización · Datos</div>
+        </div>
+      </div>
+      <div class="card__bottom">
+        <div>
+          <div>contacto@acastillo.net</div>
+          <div>acastillo.net</div>
+        </div>
+        <div class="card__rule"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Ari Castillo · acastillo.net</span>
+    <span>sello AC · 2026</span>
+  </footer>
+</div>
+</body>
+</html>

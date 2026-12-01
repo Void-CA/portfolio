@@ -1,0 +1,94 @@
+---
+/**
+ * Sello AC — monograma de Ari Castillo.
+ *
+ * La C es el marco; la A vive adentro; la barra de la A sale por la boca
+ * de la C y termina en un nodo. La boca abierta es la salida.
+ *
+ * `line` → UI sobre fondos claros: hereda currentColor y usa el nodo accent.
+ * `icon` → favicon, avatar, touch icon y PDF: tile tinta, línea blanca, nodo accent.
+ *
+ * Decorativa por defecto: si se usa sola, pasar `label` para darle nombre
+ * accesible. En el header va `aria-hidden` porque el nombre ya está al lado.
+ */
+interface Props {
+  variant?: 'line' | 'icon';
+  class?: string;
+  label?: string;
+}
+
+const { variant = 'line', class: className, label } = Astro.props;
+---
+
+{variant === 'line' ? (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 32 32"
+    class={className}
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : 'true'}
+    focusable="false"
+  >
+    <path
+      d="M 28 10 L 28 8 Q 28 3 23 3 L 9 3 Q 4 3 4 8 L 4 24 Q 4 29 9 29 L 23 29 Q 28 29 28 24 L 28 22"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 10 25.5 L 16 7.5 L 22 25.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 11.9 16.5 H 29.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <circle cx="29.5" cy="16.5" r="1.9" fill="var(--color-accent)" />
+  </svg>
+) : (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 32 32"
+    class={className}
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : 'true'}
+    focusable="false"
+  >
+    <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="var(--color-primary)" />
+    <path
+      d="M 28 10 L 28 8 Q 28 3 23 3 L 9 3 Q 4 3 4 8 L 4 24 Q 4 29 9 29 L 23 29 Q 28 29 28 24 L 28 22"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="2.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 10 25.5 L 16 7.5 L 22 25.5"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="2.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 11.9 16.5 H 29.5"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+    <circle cx="29.5" cy="16.5" r="1.9" fill="var(--color-accent)" />
+  </svg>
+)}
