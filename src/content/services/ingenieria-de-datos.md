@@ -22,7 +22,7 @@ summary:
 detail:
   problem: >
     Cuando la información vive en varios sistemas, archivos y planillas, se carga
-    dos veces, se pasa a mano o directamente no está donde la necesitás. Integrar
+    dos veces, se pasa a mano o directamente no está donde la necesitas. Integrar
     las fuentes y preparar los datos es lo que permite que el resto funcione.
   situations:
     - "Un mismo dato se carga en más de un sistema."
@@ -46,7 +46,7 @@ detail:
     - title: "APIs para conectar"
       description: "Puntos de acceso para que aplicaciones y servicios intercambien datos."
   integrations:
-    - "Sistemas que ya usás"
+    - "Sistemas que ya usas"
     - "Planillas y exportaciones"
     - "Bases de datos"
     - "Formularios y APIs"
@@ -56,10 +56,10 @@ detail:
     - "PostgreSQL, SQLite y DuckDB"
     - "Sincronización entre sistemas"
   fit:
-    - "Ya usás varias herramientas que deberían compartir datos."
+    - "Ya usas varias herramientas que deberían compartir datos."
     - "El pasaje manual entre sistemas tiene costo o error."
-    - "Necesitás una versión única y actualizada de la información."
-    - "Querés que tus herramientas sigan como están."
+    - "Necesitas una versión única y actualizada de la información."
+    - "Quieres que tus herramientas sigan como están."
 evidence:
   project: "alliance"
 ---

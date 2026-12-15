@@ -72,7 +72,7 @@ tools:
   - label: Ingeniería de datos
     items: [ETL/ELT, procesamiento de datos, análisis de datos]
 
-  - label: Cibernetica
+  - label: Cibernética
     items: [sistemas embebidos, IoT/IIoT, automatización, control]
 
   - label: Herramientas
@@ -112,16 +112,16 @@ construido.
 
 ## Cómo trabajo
 
-Mi aproximación es pragmática y sigue un orden bastante claro:
+Mi aproximación es pragmática, colaborativa y por etapas:
 
-1. Entender el problema y el proceso actual.
-2. Identificar restricciones, excepciones y datos involucrados.
-3. Definir una solución proporcional a lo que realmente se necesita.
-4. Implementar y validar contra el flujo real.
-5. Dejar un sistema que pueda mantenerse y evolucionar.
+1. Entender el problema, el proceso actual, las restricciones y los datos involucrados.
+2. Elaborar o revisar los **términos de referencia**: objetivos, alcance, entregables, criterios de aceptación, exclusiones, fases y plazos. Si no existen, los construimos juntos antes de empezar a desarrollar.
+3. Definir una solución proporcional a lo que realmente se necesita y planificarla por etapas, priorizando primero lo que genera valor.
+4. Implementar y validar por iteraciones contra el flujo real, con revisiones periódicas y criterios de aceptación claros. Cuando el alcance necesita cambiar, los ajustes se conversan, se acuerdan y se documentan de forma explícita.
+5. Entregar el sistema instalado, con documentación, capacitación y el conocimiento necesario para mantenerlo y hacerlo evolucionar.
 
 Trabajo a partir de objetivos y requerimientos definidos, normalmente con
-documentación o términos de referencia como punto de partida. Cuando el alcance
-necesita cambiar durante la implementación, los ajustes se conversan, se acuerdan
-y se incorporan de forma explícita.
+documentación o términos de referencia como punto de partida. Esa claridad inicial
+es lo que permite iterar sin perder el rumbo ni convertir cada ajuste en un
+trabajo sin acuerdo.
 

@@ -2,7 +2,7 @@
 label: "Análisis y ciencia de datos"
 title: "Convertir datos operativos en información útil"
 need: "Entender mis datos"
-description: "Analizo los datos de tu operación para convertirlos en indicadores, reportes y modelos que podés usar para decidir."
+description: "Analizo los datos de tu operación para convertirlos en indicadores, reportes y modelos que puedes usar para decidir."
 icon: "chart"
 order: 2
 image: "../../assets/servicios/analitica.jpg"
@@ -21,7 +21,7 @@ summary:
     - "Operaciones"
 detail:
   problem: >
-    Tenés datos, pero están repartidos o en un formato que hay que interpretar a
+    Tienes datos, pero están repartidos o en un formato que hay que interpretar a
     mano. Obtener una respuesta —cuánto se vendió, qué gastó de más, qué cliente
     dejó de comprar— implica rearmar la consulta cada vez.
   situations:
@@ -33,7 +33,7 @@ detail:
     - "Los datos quedan ordenados y se consultan directo."
     - "Los indicadores se calculan siempre de la misma forma."
     - "Los reportes se generan solos, sin rearmarlos cada vez."
-    - "Podés responder preguntas sobre la operación cuando las necesitás."
+    - "Puedes responder preguntas sobre la operación cuando las necesitas."
   applications:
     - title: "Análisis exploratorio"
       description: "Poner los datos en orden: formatos, faltantes, duplicados y consistencia antes de analizarlos."
@@ -46,7 +46,7 @@ detail:
     - title: "Modelos y experimentación"
       description: "Probar modelos o reglas sobre datos reales para apoyar una decisión."
   integrations:
-    - "Sistemas que ya usás"
+    - "Sistemas que ya usas"
     - "Planillas y exportaciones"
     - "Datos de tus sistemas"
     - "Formularios"
@@ -57,9 +57,9 @@ detail:
     - "Visualización y reportes"
   fit:
     - "Las decisiones dependen de datos que hoy cuesta leer."
-    - "Necesitás los mismos indicadores de forma consistente."
+    - "Necesitas los mismos indicadores de forma consistente."
     - "Hay volumen o variedad suficiente."
-    - "Querés responder preguntas sin rearmar planillas."
+    - "Quieres responder preguntas sin rearmar planillas."
 evidence:
   project: "pna"
 ---

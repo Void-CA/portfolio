@@ -28,15 +28,15 @@ detail:
     resolver el problema de fondo.
   situations:
     - "Varias personas mantienen archivos distintos para una misma operación."
-    - "El sistema que usás está pensado para otro tipo de negocio o para un proceso más general."
+    - "El sistema que usas está pensado para otro tipo de negocio o para un proceso más general."
     - "Hay pasos que se hacen por fuera del sistema, en papel o en planillas."
-    - "Para saber el estado de algo, tenés que preguntarle a alguien."
+    - "Para saber el estado de algo, tienes que preguntarle a alguien."
     - "Cada área termina resolviendo por su cuenta lo que la herramienta no contempla."
   changes:
     - "La información de la operación queda en un solo sistema."
     - "El sistema sigue tu forma de trabajar en lugar de forzarla."
     - "Los pasos que hoy se hacen por fuera quedan dentro del sistema."
-    - "Podés saber quién registró o modificó algo y cuándo."
+    - "Puedes saber quién registró o modificó algo y cuándo."
   applications:
     - title: "Control de inventario"
       description: "Entradas, salidas y existencias por producto, con el historial de movimientos."
@@ -60,7 +60,7 @@ detail:
   fit:
     - "Tu proceso es específico y no entra en una herramienta estándar."
     - "Varias personas necesitan consultar y actualizar la misma información."
-    - "Necesitás que la herramienta cambie con la operación."
+    - "Necesitas que la herramienta cambie con la operación."
     - "La herramienta disponible requiere tantas adaptaciones que deja de encajar con el proceso."
 evidence:
   project: "debita"
