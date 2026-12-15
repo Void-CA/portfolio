@@ -80,6 +80,12 @@ image: ../../assets/pna/pna-estudiantes.png
 imageAlt: Estudiantes de Programación I en PNA con nota, rendimiento, ranking y asistencia
 
 images:
+  - key: starting-data
+    src: ../../assets/pna/pna-starting-data.png
+    alt: Planilla institucional de notas en formato de hoja de cálculo
+    caption: >
+      Punto de partida: la planilla institucional que los docentes ya usan.
+      Poco legible por sí misma y difícil de analizar sin procesarla.
   - key: estudiantes
     src: ../../assets/pna/pna-estudiantes.png
     alt: Listado de estudiantes en PNA con nota, puntos perdidos, rendimiento, ranking y asistencia
