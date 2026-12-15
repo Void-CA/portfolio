@@ -1,39 +1,46 @@
 ---
-title: Analítica de notas académicas
+title: Analítica de notas y asistencia académica
 brand: PNA
-subtitle: Convertir formatos institucionales en información útil para decidir
-description: Plataforma que toma las planillas de notas que los docentes ya usan y las convierte en analítica por grupo, evaluación y estudiante, sin cambiar el flujo institucional.
-summary: Planillas de notas convertidas en analítica, sin cambiar el flujo.
+subtitle: De las planillas institucionales a la analítica por grupo, evaluación y estudiante
+description: Aplicación de escritorio que importa las planillas de notas y asistencia que los docentes ya usan y las convierte en analítica por grupo, evaluación y estudiante, con biblioteca local y reportes, sin cambiar el flujo institucional.
+summary: Planillas de notas y asistencia convertidas en analítica, sin cambiar el flujo.
 status: finished
 featured: true
 order: 2
 kind: client
 clientNote: sector educación
-role: Diseño y desarrollo completo — motor de procesamiento, aplicación web y de escritorio.
+role: Diseño y desarrollo completo — dominio, aplicación de escritorio, persistencia local y analítica.
 
 problem: >
-  Las notas se registran en planillas de formato fijo, poco legibles: leerlas
-  exige interpretar filas y columnas a mano, y seguir el avance de cada alumno
-  insume tiempo.
+  Las notas y asistencias se registran en planillas de formato fijo, poco
+  legibles: leerlas exige interpretar filas y columnas a mano, y seguir el avance
+  de cada estudiante o el derecho a examen insume tiempo.
 
 challenge: >
   Aprovechar los datos sin cambiar el flujo de trabajo de la institución. La
   restricción: la planilla institucional no se podía reemplazar ni reformar la
   cultura organizacional de la institución. El sistema tenía que aceptar el
-  formato existente tal como llega, y aun así entregar análisis que hoy no existe.
+  formato existente tal como llega, conservar los datos en la máquina del
+  docente y aun así entregar análisis que antes no existían.
 
 solution: >
-  PNA toma las planillas que la institución ya usa y las convierte, en el
-  navegador, en analítica por grupo, evaluación y estudiante, sin cambiar el
-  flujo de registro.
+  PNA es una aplicación de escritorio construida con Tauri 2, Rust y React que
+  importa archivos de notas y asistencia (.xls / .xlsx), los organiza en una
+  biblioteca local y genera analítica por grupo, evaluación y estudiante. La
+  persistencia es SQLite local, con historial de importaciones, reportes PDF/CSV
+  y respaldo consistente, sin necesidad de un backend.
 
 decisions:
   - "Aceptar el formato institucional como entrada en lugar de imponer uno nuevo: menos fricción y adopción real"
-  - "Motor de procesamiento en Rust compilado a WebAssembly: los datos se procesan en el cliente, sin backend"
+  - "Aplicación de escritorio con Tauri 2: motor de dominio y persistencia en Rust, interfaz en React y TypeScript"
+  - "Base SQLite local en la máquina del docente, sin backend ni dependencia de conexión, con respaldo consistente"
+  - "Biblioteca local de clases con historial de importaciones y detección de versiones por SHA-256 y contenido"
+  - "Reimportación idempotente: una versión nueva reemplaza los hechos del parcial y los archivos idénticos se omiten"
+  - "Dos parciales con estado automático, nota final calculada y contraste con la nota final oficial cuando existe"
   - "Tres niveles de lectura (grupo, evaluación, estudiante) en lugar de un tablero genérico único"
-  - "Métrica de esfuerzo requerido (puntos necesarios sobre puntos restantes) para proyectar el estado del alumno"
-  - "Desglose por evaluación para identificar temas difíciles y actuar a tiempo"
-  - "Aplicación web y de escritorio construidas sobre el mismo motor"
+  - "Proyección del curso y esfuerzo requerido, separados del rendimiento del parcial y del derecho a examen"
+  - "Asistencias de solo lectura por sesiones, con seguimiento del mínimo del 80% por parcial"
+  - "Reportes PDF y CSV por clase, parcial, evaluación y estudiante"
 
 improvements:
   - label: "Análisis"
@@ -41,54 +48,33 @@ improvements:
     after: "Por grupo, evaluación y estudiante"
   - label: "Seguimiento"
     before: "Detección tardía de dificultades"
-    after: "Alerta temprana por alumno"
+    after: "Proyección y esfuerzo requerido por estudiante"
+  - label: "Importación"
+    beforeLabel: "Contexto"
+    before: "Los archivos cambian y se reimportan durante el período"
+    after: "Detección de versiones y reimportación idempotente"
+  - label: "Asistencia"
+    beforeLabel: "Contexto"
+    before: "El derecho a examen se controla por separado"
+    after: "Sesiones importadas y seguimiento del 80% por parcial"
   - label: "Adopción"
     beforeLabel: "Contexto"
     before: "La institución no podía cambiar su forma de registrar"
     after: "Se usa la planilla institucional tal como llega"
 
 result: >
-  Los docentes pasaron de leer una planilla a trabajar con información
-  accionable, y hoy hacen seguimiento individual sin cambiar su forma de
-  registrar.
+  Los docentes pasan de leer una planilla a trabajar con información accionable
+  por grupo, evaluación y estudiante, con asistencias integradas y reportes
+  exportables, sin cambiar su forma de registrar. Los datos y el historial de
+  cada clase quedan en la computadora del docente.
 
 tech:
+  - Tauri 2
   - Rust
-  - WebAssembly
-  - TypeScript
   - React
-  - Tauri
-
-image: ../../assets/pna/pna-home.png
-imageAlt: Vista general del grupo en PNA
-
-images:
-  - key: starting-data
-    src: ../../assets/pna/pna-starting-data.png
-    alt: Planilla institucional de notas en formato de hoja de cálculo
-    caption: >
-      Punto de partida: la planilla institucional que los docentes ya usan. Poco
-      legible por sí misma y difícil de analizar sin procesarla.
-  - key: home
-    src: ../../assets/pna/pna-home.png
-    alt: Vista general del grupo en PNA
-    caption: >
-      Vista general del grupo: número de estudiantes, evaluaciones, puntos
-      acumulados, promedio, distribución de notas y estado respecto a la nota de
-      aprobación.
-  - key: evaluation-detail
-    src: ../../assets/pna/pna-evaluation-detail.png
-    alt: Detalle de una evaluación con distribución de resultados
-    caption: >
-      Detalle por evaluación: composición de resultados (bien, regular, mal),
-      promedio, entregas y distribución. Pensado para detectar en qué evaluaciones
-      el grupo tuvo dificultades.
-  - key: student-detail
-    src: ../../assets/pna/pna-student-detail.png
-    alt: Detalle individual de un estudiante con su historial de rendimiento
-    caption: >
-      Seguimiento por estudiante: puntaje, percentil, esfuerzo requerido y
-      comparación de su rendimiento contra el promedio del grupo en cada evaluación.
+  - TypeScript
+  - SQLite
+  - MagicORM
 
 date: 2025-04-15
 ---
@@ -101,17 +87,36 @@ de una empresa para demostrar que sus datos tienen valor**. Si el formato
 institucional ya existe y funciona, el software debería adaptarse a él, no al
 revés.
 
+## De la planilla a la biblioteca local
+
+PNA importa las planillas de notas y asistencia tal como llegan del sistema
+académico, detecta el período, la asignatura, el grupo y los estudiantes, y las
+guarda en una biblioteca local. Cada clase conserva su historial de
+importaciones: si un archivo se actualiza, la versión nueva reemplaza los datos
+del parcial correspondiente y los archivos idénticos se omiten.
+
+Todo vive en SQLite dentro de la computadora del docente, con respaldo
+consistente desde la propia aplicación. No hay backend ni cuentas en la nube:
+los datos no salen de la máquina.
+
 ## Tres niveles de lectura
 
 PNA organiza la información según la decisión que habilita:
 
-- **Grupo**: estado general, distribución de notas y cuántos alumnos están en
-  riesgo de no aprobar.
-- **Evaluación**: composición de resultados y rendimiento por actividad, para
-  encontrar dónde el grupo se está trabando.
-- **Estudiante**: puntaje, percentil y el *esfuerzo requerido* —qué porcentaje
-  de los puntos restantes necesita— junto a su historial frente al promedio del
-  grupo.
+- **Grupo**: estado general, distribución de notas, proyección del curso y
+  cuántos estudiantes requieren atención.
+- **Evaluación**: participación, dificultad, pérdida de puntos y rendimiento por
+  actividad, para encontrar dónde se está trabando el grupo.
+- **Estudiante**: puntaje, percentil, esfuerzo requerido —qué porcentaje de los
+  puntos restantes necesita— y su historial frente al promedio del grupo.
 
 Ese último indicador es el que convierte los datos en acción: permite apoyar a
 tiempo, con evidencia, antes de que el resultado sea irreversible.
+
+## Seguimiento, asistencia y reportes
+
+El sistema separa el rendimiento del parcial, la proyección del curso y el
+derecho a examen. Las asistencias se importan por sesiones y se contrastan con
+el mínimo del 80% por parcial; las evaluaciones posiblemente no realizadas se
+marcan para no mezclarlas con el rendimiento. Desde la misma aplicación se
+exportan reportes PDF y CSV por clase, parcial, evaluación o estudiante.

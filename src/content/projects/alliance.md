@@ -4,8 +4,8 @@ brand: Alliance
 subtitle: Facturación, viajes y liquidaciones en aplicaciones autónomas
 description: "Conjunto de aplicaciones que digitalizan la operación administrativa de una empresa de transporte: facturación, registro de viajes y liquidaciones, con una capa compartida de impresión. Cada módulo es dueño de su backend y su base, y se despliega por separado."
 summary: Operación administrativa de transporte, conectada y unificada.
-status: ongoing
-featured: false
+status: finished
+featured: true
 order: 4
 kind: client
 clientNote: sector transporte
@@ -58,8 +58,9 @@ improvements:
     after: "Tasa única, deducciones y validaciones de integridad"
 
 result: >
-  La operación está cubierta por Facturación y Viajes, que operan por separado;
-  hoy se puede sumar un módulo nuevo sin reescribir los existentes.
+  La operación está cubierta por Facturación y Viajes, que ya funcionan de forma
+  estable y operan por separado; hoy se puede sumar un módulo nuevo sin
+  reescribir los existentes.
 
 tech:
   - TypeScript
@@ -73,6 +74,31 @@ areas:
   - backend
   - automation
   - data
+
+image: ../../assets/alliance/alliance-viajes.png
+imageAlt: Registro diario de viajes de la flota en Alliance Viajes
+
+images:
+  - key: viajes
+    src: ../../assets/alliance/alliance-viajes.png
+    alt: Registro diario de viajes de la flota en Alliance Viajes
+    caption: >
+      Alliance Viajes: registro operativo diario de la flota con conductor,
+      camión, contenedores, modalidad, destino, tarifa y estado de liquidación.
+      Los viajes pendientes quedan disponibles para armar la liquidación.
+  - key: billing
+    src: ../../assets/alliance/alliance-facturacion.png
+    alt: Listado de facturas en Alliance Facturación con clientes, fechas, totales y estados
+    caption: >
+      Alliance Facturación: comprobantes emitidos con cliente, fecha, tipo,
+      total y estado. La aplicación mantiene su propio backend y su propia base
+      de datos, separada de Viajes.
+  - key: settlements
+    src: ../../assets/alliance/alliance-historial.png
+    alt: Historial de liquidaciones generadas en Alliance Viajes
+    caption: >
+      Alliance Viajes · Historial: liquidaciones generadas por conductor y
+      período, con el detalle de viajes y acceso a la planilla imprimible.
 
 date: 2026-09-01
 ---
