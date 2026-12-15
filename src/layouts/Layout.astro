@@ -11,7 +11,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Software a medida, automatización y datos para tu operación." } = Astro.props;
+const { title, description = "Software a medida, automatización, datos e IoT para tu operación." } = Astro.props;
 
 const pageTitle = `${title} | ${IDENTITY.name}`;
 const pageDescription = description;
@@ -28,6 +28,8 @@ const jsonLd = {
     "Desarrollo de software a medida",
     "Automatización de procesos",
     "Integración de APIs y datos",
+    "Análisis de datos",
+    "Sistemas IoT",
   ],
 };
 ---

@@ -32,7 +32,7 @@ const isActive = (href: string) =>
     </a>
 
     <!-- Nav horizontal: se muestra desde md. Por debajo, hamburguesa. -->
-    <nav class="ml-auto hidden min-w-0 flex-1 md:block">
+    <nav class="ml-auto hidden min-w-0 flex-1 items-center justify-end gap-4 md:flex lg:gap-6">
       <ul class="flex list-none flex-nowrap items-center justify-end gap-5 lg:gap-6">
         {navLinks.map(link => (
           <li>
@@ -46,6 +46,9 @@ const isActive = (href: string) =>
           </li>
         ))}
       </ul>
+      <a href="/#contacto" class="btn btn-primary hidden whitespace-nowrap px-4 py-2 text-ui md:inline-flex">
+        Hablemos
+      </a>
     </nav>
 
     <!-- Hamburguesa: hasta md. -->
@@ -55,7 +58,7 @@ const isActive = (href: string) =>
       data-menu-toggle
       aria-expanded="false"
       aria-controls="mobile-menu"
-      aria-label="Abrir menÃº"
+      aria-label="Abrir menú"
     >
       <span class="relative block h-3.5 w-5" aria-hidden="true">
         <span class="absolute left-0 top-0 h-0.5 w-full rounded bg-current transition-transform duration-200 data-[open]:translate-y-[6px] data-[open]:rotate-45"></span>
@@ -86,20 +89,23 @@ const isActive = (href: string) =>
         </li>
       ))}
     </ul>
+    <div class="px-5 pb-4 pt-3">
+      <a href="/#contacto" class="btn btn-primary w-full justify-center" data-menu-link>Cuéntame qué necesitas</a>
+    </div>
   </nav>
 </header>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]');
 
-  // ElevaciÃ³n contextual: al scrollear, el header se separa del contenido que pasa por debajo.
+  // Elevación contextual: al scrollear, el header se separa del contenido que pasa por debajo.
   if (header) {
     const setScrolled = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
     window.addEventListener('scroll', setScrolled, { passive: true });
     setScrolled();
   }
 
-  // MenÃº hamburguesa (solo visible por debajo de 410px).
+  // Menú hamburguesa (solo visible por debajo de md).
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
 
@@ -107,7 +113,7 @@ const isActive = (href: string) =>
     const setOpen = (open: boolean) => {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Cerrar menÃº' : 'Abrir menÃº');
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       toggle.querySelectorAll<HTMLElement>('span > span').forEach(bar => bar.toggleAttribute('data-open', open));
     };
 

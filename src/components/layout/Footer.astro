@@ -2,7 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import { CONTACT } from '../../components/SiteConfig';
 
-const { email, github, linkedin } = CONTACT;
+const { email, whatsappUrl, github, linkedin } = CONTACT;
 const year = new Date().getFullYear();
 
 const linkClass = "inline-flex items-center gap-1.5 whitespace-nowrap text-ui text-secondary transition-colors hover:text-accent [&_svg]:shrink-0 [&_svg]:opacity-60 hover:[&_svg]:opacity-100";
@@ -12,9 +12,14 @@ const sepClass = "text-ui text-border max-sm:hidden";
 <footer class="mt-20 border-t border-border px-6 py-8 max-md:mt-12 max-md:px-4 max-md:py-6">
   <div class="mx-auto flex max-w-[1200px] flex-col gap-4">
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-      <a href={`mailto:${email}`} class={linkClass} aria-label={`Escribime a ${email}`}>
+      <a href={`mailto:${email}`} class={linkClass} aria-label={`Escríbeme a ${email}`}>
         <Icon name="mail" class="text-[1rem]" />
-        <span class="max-sm:hidden">{email}</span>
+        <span>{email}</span>
+      </a>
+      <span class={sepClass} aria-hidden="true">·</span>
+      <a href={whatsappUrl} class={linkClass} target="_blank" rel="noopener" aria-label="WhatsApp">
+        <Icon name="whatsapp" class="text-[1rem]" />
+        <span class="max-sm:hidden">WhatsApp</span>
       </a>
       <span class={sepClass} aria-hidden="true">·</span>
       <a href={github} class={linkClass} target="_blank" rel="noopener" aria-label="GitHub">
@@ -32,6 +37,6 @@ const sepClass = "text-ui text-border max-sm:hidden";
         <span class="max-sm:hidden">Perfil comercial (PDF)</span>
       </a>
     </div>
-    <p class="text-meta text-secondary opacity-50">{year} — Software a medida, automatización y datos.</p>
+    <p class="text-meta text-secondary opacity-50">{year} — Software a medida, automatización, datos e IoT.</p>
   </div>
 </footer>
