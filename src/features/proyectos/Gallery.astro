@@ -22,9 +22,9 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
 
 {images.length > 0 && (
   <section class="mb-12 border-t border-border pt-8 max-md:mb-8 max-md:pt-6" data-gallery>
-    <h2 class="mb-5 text-title max-md:mb-4">{title}</h2>
+    <h2 class="mx-auto mb-5 w-full max-w-[900px] text-title max-md:mb-4">{title}</h2>
 
-    <div class="flex flex-col gap-3.5">
+    <div class="mx-auto flex w-full max-w-[900px] flex-col gap-3 max-md:gap-2.5">
       <div
         class="relative overflow-hidden rounded-md border border-border bg-surface"
         data-stage
@@ -39,13 +39,20 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
           <div class="flex transition-transform duration-[350ms] ease-in-out" data-track>
             {images.map((img, i) => (
               <figure
-                class="m-0 w-full shrink-0"
+                class="m-0 flex w-full shrink-0 items-center justify-center"
                 data-slide
                 data-caption={img.caption ?? ""}
+                data-full={img.src.src}
                 aria-hidden={i === 0 ? "false" : "true"}
               >
-                <button type="button" class="block w-full cursor-zoom-in border-0 bg-transparent p-0" data-open aria-label={`Ampliar: ${img.alt}`}>
-                  <Image src={img.src} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} class="block h-auto w-full" />
+                <button type="button" class="flex w-full cursor-zoom-in items-center justify-center border-0 bg-transparent p-0" data-open aria-label={`Ampliar: ${img.alt}`}>
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    quality={90}
+                    class="block h-auto max-h-[min(54vh,520px)] w-auto max-w-full"
+                  />
                 </button>
               </figure>
             ))}
@@ -62,11 +69,11 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
       <p class="m-0 text-ui leading-[1.55] text-secondary" data-caption-text hidden></p>
 
       {multiple && (
-        <div class="hidden gap-2.5 overflow-x-auto pb-0.5 md:flex" data-thumbs role="tablist" aria-label="Miniaturas">
+        <div class="hidden gap-2 overflow-x-auto pb-0.5 md:flex" data-thumbs role="tablist" aria-label="Miniaturas">
           {images.map((img, i) => (
             <button
               type="button"
-              class="aspect-[16/10] w-24 shrink-0 cursor-pointer overflow-hidden rounded-sm border-2 border-border bg-surface opacity-60 transition-opacity hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100"
+              class="aspect-[16/10] w-20 shrink-0 cursor-pointer overflow-hidden rounded-sm border-2 border-border bg-surface opacity-60 transition-opacity hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100"
               data-thumb
               data-index={i}
               role="tab"
@@ -86,13 +93,23 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
       <div class="relative z-[1] flex max-w-full flex-col items-center gap-3 max-md:w-full" role="dialog" aria-modal="true" aria-label={title}>
         <button type="button" class={`${lightboxNavClass} left-2 sm:left-5`} data-prev aria-label="Imagen anterior" hidden={!multiple}>‹</button>
         <figure
-          class="m-0 flex justify-center [&_img]:h-auto [&_img]:w-auto [&_img]:max-h-[76vh] [&_img]:max-w-[92vw] [&_img]:rounded-md [&_img]:bg-background [&_img]:shadow-floating [&_figcaption]:mt-2.5 [&_figcaption]:max-w-[70ch] [&_figcaption]:text-center [&_figcaption]:text-ui [&_figcaption]:leading-[1.5] [&_figcaption]:text-[rgba(255,255,255,0.85)] sm:[&_img]:max-h-[84vh] max-md:[&_img]:max-w-full"
+          class="m-0"
           data-lightbox-figure
+          data-zoomed="false"
+          tabindex="0"
         ></figure>
         <button type="button" class={`${lightboxNavClass} right-2 sm:right-5`} data-next aria-label="Imagen siguiente" hidden={!multiple}>›</button>
-        {multiple && (
-          <span class="text-ui tabular-nums text-[#fff]" data-lightbox-counter aria-live="polite"></span>
-        )}
+        <div class="flex items-center gap-3 text-ui text-[#fff]">
+          {multiple && (
+            <span class="tabular-nums" data-lightbox-counter aria-live="polite"></span>
+          )}
+          <button
+            type="button"
+            class="rounded border border-[rgba(255,255,255,0.35)] px-2.5 py-1 text-meta font-medium text-[#fff] transition-colors hover:bg-[rgba(255,255,255,0.15)]"
+            data-zoom-toggle
+            aria-pressed="false"
+          >Ampliar</button>
+        </div>
       </div>
     </div>
   </section>
@@ -101,6 +118,68 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
 <style>
   [data-gallery] [hidden] {
     display: none !important;
+  }
+
+  [data-gallery] [data-lightbox-figure] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 92vw;
+    max-height: 84vh;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    box-shadow: var(--shadow-floating);
+    cursor: zoom-in;
+  }
+
+  [data-gallery] [data-lightbox-figure] :global(img) {
+    display: block;
+    flex: none;
+    width: auto;
+    height: auto;
+    max-width: 92vw;
+    max-height: 76vh;
+    margin: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    cursor: zoom-in;
+  }
+
+  [data-gallery] [data-lightbox-figure] :global(figcaption) {
+    margin-top: 0.625rem;
+    max-width: 70ch;
+    padding: 0 0.75rem 0.625rem;
+    text-align: center;
+    font-size: var(--text-ui);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  [data-gallery] [data-lightbox-figure][data-zoomed="true"] {
+    align-items: flex-start;
+    justify-content: flex-start;
+    max-height: 84vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    cursor: zoom-out;
+  }
+
+  [data-gallery] [data-lightbox-figure][data-zoomed="true"] :global(img) {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+
+  [data-gallery] [data-lightbox-figure][data-zoomed="true"] :global(figcaption) {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    [data-gallery] [data-lightbox-figure] :global(img) {
+      max-height: 78vh;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -122,6 +201,7 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
     const thumbs = Array.from(root.querySelectorAll<HTMLElement>('[data-thumb]'));
     const lightbox = root.querySelector<HTMLElement>('[data-lightbox]');
     const lightboxFigure = root.querySelector<HTMLElement>('[data-lightbox-figure]');
+    const zoomToggle = root.querySelector<HTMLButtonElement>('[data-zoom-toggle]');
     const viewport = root.querySelector<HTMLElement>('[data-viewport]');
     if (!track || slides.length === 0) return;
     const trackEl: HTMLElement = track;
@@ -129,15 +209,45 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
     const count = slides.length;
     let index = 0;
     let lightboxOpen = false;
+    let zoomed = false;
+    let suppressClick = false;
 
     const slideImage = (i: number) => slides[i]?.querySelector('img') ?? null;
+
+    function setZoom(next: boolean) {
+      zoomed = next;
+      if (lightboxFigure) lightboxFigure.dataset.zoomed = String(next);
+      if (zoomToggle) {
+        zoomToggle.textContent = next ? 'Ajustar' : 'Ampliar';
+        zoomToggle.setAttribute('aria-pressed', String(next));
+      }
+      if (next && lightboxFigure) {
+        requestAnimationFrame(() => {
+          lightboxFigure.scrollLeft = (lightboxFigure.scrollWidth - lightboxFigure.clientWidth) / 2;
+          lightboxFigure.scrollTop = (lightboxFigure.scrollHeight - lightboxFigure.clientHeight) / 2;
+        });
+      }
+    }
 
     function updateLightbox() {
       if (!lightboxFigure) return;
       const img = slideImage(index);
       const caption = slides[index]?.dataset.caption ?? '';
+      const full = slides[index]?.dataset.full;
       lightboxFigure.innerHTML = "";
-      if (img) lightboxFigure.appendChild(img.cloneNode(true));
+      if (img) {
+        const clone = img.cloneNode(true) as HTMLImageElement;
+        if (full) {
+          clone.src = full;
+          clone.removeAttribute('srcset');
+          clone.removeAttribute('sizes');
+        }
+        clone.removeAttribute('loading');
+        clone.className = '';
+        clone.draggable = false;
+        clone.alt = img.alt;
+        lightboxFigure.appendChild(clone);
+      }
       if (caption) {
         const cap = document.createElement('figcaption');
         cap.textContent = caption;
@@ -160,6 +270,7 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
     }
 
     function go(next: number) {
+      if (lightboxOpen) setZoom(false);
       index = (next + count) % count;
       render();
     }
@@ -179,9 +290,12 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
       btn.addEventListener('click', () => openLightbox())
     );
 
+    zoomToggle?.addEventListener('click', () => setZoom(!zoomed));
+
     function openLightbox() {
       if (!lightbox) return;
       lightboxOpen = true;
+      setZoom(false);
       updateLightbox();
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -191,6 +305,7 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
     function closeLightbox() {
       if (!lightbox) return;
       lightboxOpen = false;
+      setZoom(false);
       lightbox.hidden = true;
       document.body.style.overflow = '';
       root.querySelector<HTMLElement>('[data-open]')?.focus();
@@ -199,6 +314,64 @@ const lightboxNavClass = "fixed top-1/2 z-[2] inline-flex h-12 w-12 -translate-y
     lightbox?.querySelectorAll<HTMLElement>('[data-close]').forEach(el =>
       el.addEventListener('click', closeLightbox)
     );
+
+    // Zoom dentro del lightbox: clic o Enter/Espacio alternan ajuste ↔ 1:1.
+    lightboxFigure?.addEventListener('click', (event) => {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      if ((event.target as HTMLElement).closest('figcaption')) return;
+      setZoom(!zoomed);
+    });
+
+    lightboxFigure?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setZoom(!zoomed);
+      }
+    });
+
+    // Arrastre para panear cuando la imagen está a tamaño real (mouse).
+    let panning = false;
+    let panMoved = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panLeft = 0;
+    let panTop = 0;
+
+    lightboxFigure?.addEventListener('pointerdown', (event) => {
+      if (!zoomed || event.pointerType !== 'mouse') return;
+      if ((event.target as HTMLElement).closest('figcaption')) return;
+      panning = true;
+      panMoved = false;
+      panStartX = event.clientX;
+      panStartY = event.clientY;
+      panLeft = lightboxFigure.scrollLeft;
+      panTop = lightboxFigure.scrollTop;
+      lightboxFigure.setPointerCapture(event.pointerId);
+    });
+
+    lightboxFigure?.addEventListener('pointermove', (event) => {
+      if (!panning) return;
+      const dx = event.clientX - panStartX;
+      const dy = event.clientY - panStartY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true;
+      lightboxFigure.scrollLeft = panLeft - dx;
+      lightboxFigure.scrollTop = panTop - dy;
+    });
+
+    const endPan = (event: PointerEvent) => {
+      if (!panning || !lightboxFigure) return;
+      panning = false;
+      suppressClick = panMoved;
+      if (lightboxFigure.hasPointerCapture(event.pointerId)) {
+        lightboxFigure.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    lightboxFigure?.addEventListener('pointerup', endPan);
+    lightboxFigure?.addEventListener('pointercancel', endPan);
 
     // Swipe / arrastre horizontal en el escenario.
     // Un tap corto debe abrir el lightbox: solo se mueve el track cuando el

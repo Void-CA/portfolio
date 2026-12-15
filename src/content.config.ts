@@ -106,13 +106,17 @@ const about = defineCollection({
   schema: z.object({
     title: z.string(),
     lead: z.string().optional(),            // entrada que acompaña al H1
-    location: z.string().optional(),        // "Chinandega, Nicaragua · Trabajo remoto · Español / Inglés"
+    location: z.string().optional(),        // ciudad base: "Chinandega, Nicaragua"
+    languages: z.array(z.string()).optional(),
+    coverage: z.array(z.object({           // modalidades y zonas de trabajo
+      mode: z.string(),
+      detail: z.string(),
+    })).optional(),
     flow: z.array(z.string()).optional(),   // proceso → datos → software → infraestructura → resultado
     areas: z.array(z.object({
       label: z.string(),
       items: z.array(z.string()),
     })).optional(),
-    interests: z.array(z.string()).optional(),
     formation: z.array(z.object({
       title: z.string(),
       place: z.string(),

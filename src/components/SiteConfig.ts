@@ -8,7 +8,6 @@ export const CONTACT = {
   email: "contacto@acastillo.net",
   whatsapp: "+505 8405 9197",
   whatsappUrl: "https://wa.me/50584059197?text=Hola%20Ari%2C%20vengo%20de%20acastillo.net%20y%20quiero%20contarte%20sobre%20un%20proyecto.",
-  responseTime: "24 horas hábiles",
   github: "https://github.com/Void-CA",
   linkedin: "https://www.linkedin.com/in/ari-castillo/",
 } as const;
