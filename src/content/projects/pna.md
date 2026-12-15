@@ -76,6 +76,47 @@ tech:
   - SQLite
   - MagicORM
 
+image: ../../assets/pna/pna-estudiantes.png
+imageAlt: Estudiantes de Programación I en PNA con nota, rendimiento, ranking y asistencia
+
+images:
+  - key: estudiantes
+    src: ../../assets/pna/pna-estudiantes.png
+    alt: Listado de estudiantes en PNA con nota, puntos perdidos, rendimiento, ranking y asistencia
+    caption: >
+      Estudiantes: nota del parcial, puntos perdidos, rendimiento, posición en
+      el grupo y asistencia, con búsqueda y filtros por carrera.
+  - key: resumen
+    src: ../../assets/pna/pna-resumen.png
+    alt: Resumen del parcial en PNA con distribución de notas, proyección y dispersión por evaluación
+    caption: >
+      Resumen del parcial: distribución de notas, proyección para aprobar por
+      estudiante y promedio con dispersión de cada evaluación.
+  - key: evaluaciones
+    src: ../../assets/pna/pna-evaluaciones.png
+    alt: Listado de evaluaciones de Programación I con promedio, desviación, entregas y estado
+    caption: >
+      Evaluaciones: promedio, desviación, entregas y estado por evaluación, con
+      acceso al detalle y a la distribución de cada instrumento.
+  - key: detalle-evaluacion
+    src: ../../assets/pna/pna-detalle-evaluacion.png
+    alt: Detalle del examen en PNA con distribución de notas, lectura rápida y ranking de estudiantes
+    caption: >
+      Detalle por evaluación: indicadores, distribución de notas, lectura rápida
+      y ranking de estudiantes para identificar casos individuales.
+  - key: detalle-estudiante
+    src: ../../assets/pna/pna-detalle-estudiante.png
+    alt: Detalle de una estudiante en PNA con proyección, evolución por evaluación y asistencia
+    caption: >
+      Seguimiento por estudiante: proyección del curso, evolución de sus notas
+      frente al promedio del grupo, entregas y asistencia del parcial.
+  - key: asistencia
+    src: ../../assets/pna/pna-asistencia.png
+    alt: Asistencia en PNA con calendario de sesiones, ausentes y derecho a examen
+    caption: >
+      Asistencia: calendario de sesiones, ausentes por fecha y seguimiento del
+      mínimo del 80% por parcial, con el cálculo del derecho a examen.
+
 date: 2025-04-15
 ---
 
